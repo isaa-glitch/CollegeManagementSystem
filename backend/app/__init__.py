@@ -1,4 +1,5 @@
 import os
+import re
 from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
@@ -22,10 +23,14 @@ def create_app(config_class=Config):
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5174",
         "http://127.0.0.1:5175",
+        re.compile(r"^https://college-management-system.*\.vercel\.app$"),
     ]
-    client_url = (os.getenv("CLIENT_URL") or app.config.get("CLIENT_URL") or "").strip().rstrip("/")
-    if client_url and client_url not in allowed_origins:
-        allowed_origins.append(client_url)
+
+    raw_client_urls = os.getenv("CLIENT_URL") or app.config.get("CLIENT_URL") or ""
+    for url in raw_client_urls.split(","):
+        cleaned = url.strip().rstrip("/")
+        if cleaned and cleaned not in allowed_origins:
+            allowed_origins.append(cleaned)
 
     CORS(
         app,
