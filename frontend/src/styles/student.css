@@ -1,0 +1,144 @@
+.student-theme {
+  --role-accent: #10b981;
+  --role-accent-light: #ecfdf5;
+}
+
+/* Overall Attendance Gauge Card */
+.overall-gauge-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.gauge-left h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.gauge-left p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.gauge-metric {
+  text-align: right;
+}
+
+.gauge-percent {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gauge-percent.good {
+  color: #34d399;
+}
+.gauge-percent.warning {
+  color: #f87171;
+}
+
+/* Calendar Matrix */
+.calendar-container {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+}
+
+.calendar-day-cell {
+  min-height: 72px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem;
+  position: relative;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.calendar-day-num {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.calendar-day-pill {
+  font-size: 0.675rem;
+  font-weight: 700;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.cell-present {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.cell-present .calendar-day-pill {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.cell-absent {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+.cell-absent .calendar-day-pill {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.cell-partial {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+}
+.cell-partial .calendar-day-pill {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.classes-needed-banner {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
